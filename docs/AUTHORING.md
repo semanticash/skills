@@ -47,8 +47,12 @@ x-semantica-content-hash: sha256:<hex>
   trigger metadata) plus the entire body, so any edit shows up.
 
 When you author a new SKILL.md by hand, leave the
+`x-semantica-cli-version` value as
+`SEMANTICA_CLI_VERSION_PLACEHOLDER` and the
 `x-semantica-content-hash` line as `sha256:PLACEHOLDER`. The CLI's
-publish tooling computes the real hash at release time.
+publish tooling stamps both at release time: the real CLI version
+goes into the version field, then the hash is computed over the
+file with the hash line itself replaced by the same placeholder.
 
 ## Body conventions
 

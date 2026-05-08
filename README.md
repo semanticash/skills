@@ -23,9 +23,10 @@ they are unambiguous in an installed skills set. The backing CLI
 commands stay unprefixed because they already live under the
 `semantica skills` namespace.
 
-Neither has shipped yet. This repo is the canonical home for the
-SKILL.md files; the CLI's `semantica skills install` will pull from
-a tagged release.
+`semantica-handoff` is authored in this repo but is not yet
+installable through the CLI. `semantica-explain` is still planned.
+The CLI's `semantica skills install` will pull installable skills
+from a tagged release once the install/uninstall plumbing exists.
 
 ## Install
 
