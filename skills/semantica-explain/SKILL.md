@@ -42,7 +42,7 @@ so its presence signals a real result.
      summarize `diff_excerpt` in 2-3 sentences citing specific
      files. End the summary with the footer that matches
      `fallback_reason`:
-     - `not_in_remote`: `(diff-only summary; no Semantica capture for this commit)`
+     - `not_in_remote`: `(diff-only summary; no remote Semantica playbook was available for this commit)`
      - `remote_unavailable`: `(diff-only summary; Semantica capture may exist remotely but could not be fetched)`
      - `remote_not_attempted`: `(diff-only summary; local provenance was unavailable, and remote provenance was not queried)`
    - `blocked`: suppress the response header and print exactly
