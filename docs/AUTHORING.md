@@ -28,8 +28,16 @@ x-semantica-content-hash: sha256:<hex>
 ```
 
 - `name` and `description` are the standard Agent Skills fields.
-- `x-semantica-managed: true` declares the file as ours so the CLI's
-  uninstall command knows it can remove it.
+  Skill IDs use the `semantica-<skill>` form (e.g.
+  `semantica-handoff`) and the directory name on disk matches.
+- `x-semantica-managed: true` only marks the file as a
+  Semantica-owned candidate. It is not, on its own, permission to
+  remove or overwrite the file: the CLI's install and uninstall
+  commands must also verify the whole-file content hash matches
+  `x-semantica-content-hash` before they touch the file. If the
+  hash does not match, the file has been edited by the user (or
+  another tool) and the CLI refuses to act unless the user passes
+  `--force`.
 - `x-semantica-cli-version` records which CLI version wrote the file.
 - `x-semantica-content-hash` is a sha256 of the file with the
   `x-semantica-content-hash` line replaced by a fixed placeholder
@@ -48,7 +56,9 @@ publish tooling computes the real hash at release time.
   <SkillName>:` followed by a blank line. Suppress the header on
   error early-exits so its presence signals a real result.
 - Each skill body invokes at most one `semantica skills <name>`
-  command. The CLI does the work; the skill renders.
+  command. The CLI does the work; the skill renders. The exception is
+  `semantica-explain` in git-only mode, where the agent may summarize
+  the CLI-redacted diff returned in JSON.
 - Don't read the agent's filesystem, run other shell commands, or
   construct shell strings from user input.
 - Validate any user-provided argument (refs, paths, etc.) against
