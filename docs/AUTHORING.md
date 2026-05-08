@@ -1,0 +1,87 @@
+# Authoring Semantica skills
+
+Notes for skill contributors. Mirror the conventions here when adding
+or modifying a skill so the CLI's install/uninstall logic keeps
+working.
+
+## Layout
+
+```
+skills/<skill-name>/SKILL.md
+```
+
+One directory per skill. The directory name matches the frontmatter
+`name` field. No nested skills; no per-agent variants in v1.
+
+## Frontmatter
+
+Every Semantica SKILL.md carries this shape at the top:
+
+```yaml
+---
+name: semantica-<skill>
+description: <verbose, multi-trigger natural-language description>
+x-semantica-managed: true
+x-semantica-cli-version: <CLI version that wrote this file>
+x-semantica-content-hash: sha256:<hex>
+---
+```
+
+- `name` and `description` are the standard Agent Skills fields.
+- `x-semantica-managed: true` declares the file as ours so the CLI's
+  uninstall command knows it can remove it.
+- `x-semantica-cli-version` records which CLI version wrote the file.
+- `x-semantica-content-hash` is a sha256 of the file with the
+  `x-semantica-content-hash` line replaced by a fixed placeholder
+  before hashing (placeholder is literally
+  `x-semantica-content-hash: sha256:PLACEHOLDER`). The hash covers
+  all of the frontmatter (including `name`, `description`, and any
+  trigger metadata) plus the entire body, so any edit shows up.
+
+When you author a new SKILL.md by hand, leave the
+`x-semantica-content-hash` line as `sha256:PLACEHOLDER`. The CLI's
+publish tooling computes the real hash at release time.
+
+## Body conventions
+
+- The first response of an invocation begins with `Semantica
+  <SkillName>:` followed by a blank line. Suppress the header on
+  error early-exits so its presence signals a real result.
+- Each skill body invokes at most one `semantica skills <name>`
+  command. The CLI does the work; the skill renders.
+- Don't read the agent's filesystem, run other shell commands, or
+  construct shell strings from user input.
+- Validate any user-provided argument (refs, paths, etc.) against
+  an explicit pattern before invoking the CLI. The skill rejects
+  non-matching input rather than trying to sanitize.
+
+## Description as the autocomplete surface
+
+The frontmatter `description` is what the agent matches against
+the user's natural-language input. Write it verbose enough to
+cover the realistic phrasings users will type. Bullet-list trigger
+phrases inline.
+
+## Response shapes
+
+The backing CLI commands return JSON. The skill body parses
+`mode` and renders per-mode. Modes are stable across CLI versions;
+new modes only get added (existing ones don't change shape).
+
+See each skill's SKILL.md for the specific modes and how to
+render them.
+
+## Testing
+
+Before merging a skill change:
+
+- Verify the SKILL.md still parses as YAML frontmatter + markdown.
+- Verify the `x-semantica-managed` and content-hash fields are
+  present (the CLI's install command refuses files missing them).
+- Run the skill in at least one supported agent and confirm the
+  response header shows up.
+
+## License
+
+Contributions are accepted under the same MIT license as the rest
+of the repo.
