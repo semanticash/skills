@@ -44,7 +44,7 @@ so its presence signals a real result.
      `fallback_reason`:
      - `not_in_remote`: `(diff-only summary; no Semantica capture for this commit)`
      - `remote_unavailable`: `(diff-only summary; Semantica capture may exist remotely but could not be fetched)`
-     - `remote_not_attempted`: `(diff-only summary; Semantica provenance was not queried for this commit)`
+     - `remote_not_attempted`: `(diff-only summary; local provenance was unavailable, and remote provenance was not queried)`
    - `blocked`: suppress the response header and print exactly
      this single-line message, with `<reason>` replaced by the
      JSON `reason` field and `<ref>` replaced by the validated

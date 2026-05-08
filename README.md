@@ -24,11 +24,14 @@ commands stay unprefixed because they already live under the
 `semantica skills` namespace.
 
 Both skills install from a local checkout with the current CLI.
-The `semantica-explain` backing command currently returns git-only
-JSON with a redacted diff excerpt; the skill summarizes that excerpt.
-Local-capture and teammate-provenance modes can be added later without
-changing the SKILL.md file. Tagged-release installation (downloading a
-pinned tarball from this repo) is a planned follow-up.
+The `semantica-explain` backing command checks the repo's local
+Semantica capture first and returns `mode: provenance` with a
+formatted summary when a record exists; commits without local
+capture fall through to `mode: git-only` with a redacted diff
+excerpt. Teammate-provenance via the API can be added later
+without changing the SKILL.md file. Tagged-release installation
+(downloading a pinned tarball from this repo) is a planned
+follow-up.
 
 ## Install
 
