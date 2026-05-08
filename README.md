@@ -15,7 +15,7 @@ natural-language entry point that agents match against user input.
 | Skill | Purpose | Backing CLI command |
 |---|---|---|
 | `semantica-handoff` | Start a fresh session preserving the current task context (same agent or different) | `semantica skills handoff` |
-| `semantica-explain` | Explain a commit using local capture, teammate provenance via the API when available, or a redacted diff summary fallback | `semantica skills explain` |
+| `semantica-explain` | Explain a commit using local capture, teammate provenance via the API when available, or a redacted diff excerpt fallback | `semantica skills explain` |
 
 Skill IDs (the frontmatter `name`, the directory name, and the
 trigger the agent matches on) carry the `semantica-` prefix so
@@ -23,9 +23,12 @@ they are unambiguous in an installed skills set. The backing CLI
 commands stay unprefixed because they already live under the
 `semantica skills` namespace.
 
-`semantica-handoff` can be installed from a local checkout with the
-current CLI. `semantica-explain` is still planned. Tagged-release
-installation is a planned follow-up.
+Both skills install from a local checkout with the current CLI.
+The `semantica-explain` backing command currently returns git-only
+JSON with a redacted diff excerpt; the skill summarizes that excerpt.
+Local-capture and teammate-provenance modes can be added later without
+changing the SKILL.md file. Tagged-release installation (downloading a
+pinned tarball from this repo) is a planned follow-up.
 
 ## Install
 
