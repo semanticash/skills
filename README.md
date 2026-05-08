@@ -10,7 +10,7 @@ out to a hidden `semantica skills <name>` command in the Semantica
 CLI. The CLI does the deterministic work; the skill body is the
 natural-language entry point that agents match against user input.
 
-## Skills (planned for v1)
+## Skills
 
 | Skill | Purpose | Backing CLI command |
 |---|---|---|
@@ -23,26 +23,26 @@ they are unambiguous in an installed skills set. The backing CLI
 commands stay unprefixed because they already live under the
 `semantica skills` namespace.
 
-`semantica-handoff` is authored in this repo but is not yet
-installable through the CLI. `semantica-explain` is still planned.
-The CLI's `semantica skills install` will pull installable skills
-from a tagged release once the install/uninstall plumbing exists.
+`semantica-handoff` can be installed from a local checkout with the
+current CLI. `semantica-explain` is still planned. Tagged-release
+installation is a planned follow-up.
 
 ## Install
 
-Once the first release is tagged, install via the Semantica CLI:
+From a local checkout of this repo:
 
 ```sh
-semantica skills install
+semantica skills install --source ./skills
 ```
 
-That writes the user-global SKILL.md files for each agent the CLI
-detects on this machine. See the CLI docs for per-agent paths and
-`semantica skills install --help` for options.
+That writes the Claude Code user-global SKILL.md files for the skills
+in this repo. See `semantica skills install --help` for options.
 
-Direct install (clone the repo into your agent's user-level skills
-path) is also supported once the SKILL.md files exist; this is the
-fallback for offline or non-standard setups.
+To remove Semantica-managed skills:
+
+```sh
+semantica skills uninstall
+```
 
 ## What this repo doesn't have
 
