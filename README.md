@@ -23,26 +23,39 @@ they are unambiguous in an installed skills set. The backing CLI
 commands stay unprefixed because they already live under the
 `semantica skills` namespace.
 
-Both skills install from a local checkout with the current CLI.
 The `semantica-explain` backing command walks a layered fallback:
 local Semantica capture first, then teammate provenance via the
 workspace API when the repo is connected, then a redacted git
 diff excerpt for commits with no Semantica record. The SKILL.md
 file dispatches on `mode` and does not need to change as more
-fallback paths are added. Tagged-release installation
-(downloading a pinned tarball from this repo) is a planned
-follow-up.
+fallback paths are added.
 
 ## Install
 
-From a local checkout of this repo:
+The standard install fetches the SKILL.md files from this repo
+on GitHub and writes them into every detected agent skills
+directory:
+
+```sh
+semantica skills install
+```
+
+Release builds of the CLI pull `refs/tags/<cli-version>`; dev
+builds pull `refs/heads/main`. The installer writes to all
+detected user-global agent skills directories: Claude Code
+(`~/.claude/skills/`), Cursor (`~/.cursor/skills/`), Gemini CLI
+(`~/.gemini/skills/`), GitHub Copilot CLI
+(`~/.copilot/skills/`), and Kiro (`~/.kiro/skills/`). It silently
+skips any whose home directory is absent.
+
+For development or offline installs, point at a local checkout
+of this repo:
 
 ```sh
 semantica skills install --source ./skills
 ```
 
-That writes the Claude Code user-global SKILL.md files for the skills
-in this repo. See `semantica skills install --help` for options.
+See `semantica skills install --help` for options.
 
 To remove Semantica-managed skills:
 
