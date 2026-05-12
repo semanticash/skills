@@ -50,7 +50,7 @@ When you author a new SKILL.md by hand, leave the
 `x-semantica-cli-version` value as
 `SEMANTICA_CLI_VERSION_PLACEHOLDER` and the
 `x-semantica-content-hash` line as `sha256:PLACEHOLDER`. The CLI's
-publish tooling stamps both at release time: the real CLI version
+install tooling stamps both at install time: the real CLI version
 goes into the version field, then the hash is computed over the
 file with the hash line itself replaced by the same placeholder.
 

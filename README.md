@@ -30,6 +30,13 @@ diff excerpt for commits with no Semantica record. The SKILL.md
 file dispatches on `mode` and does not need to change as more
 fallback paths are added.
 
+For cross-agent handoff, source and target are separate choices.
+`semantica handoff --write --from claude-code` builds a bundle
+from the most recent Claude Code session in the repo, even if the
+current agent is Cursor, Gemini, Copilot, or Kiro. To launch a
+specific target agent from the terminal, use
+`semantica handoff continue --agent <provider>`.
+
 ## Install
 
 The standard install fetches the SKILL.md files from this repo
@@ -40,13 +47,13 @@ directory:
 semantica skills install
 ```
 
-Release builds of the CLI pull `refs/tags/<cli-version>`; dev
-builds pull `refs/heads/main`. The installer writes to all
-detected user-global agent skills directories: Claude Code
-(`~/.claude/skills/`), Cursor (`~/.cursor/skills/`), Gemini CLI
-(`~/.gemini/skills/`), GitHub Copilot CLI
-(`~/.copilot/skills/`), and Kiro (`~/.kiro/skills/`). It silently
-skips any whose home directory is absent.
+The installer fetches from the protected `main` branch of this
+repo. It writes to all detected user-global agent skills
+directories: Claude Code (`~/.claude/skills/`), Cursor
+(`~/.cursor/skills/`), Gemini CLI (`~/.gemini/skills/`), GitHub
+Copilot CLI (`~/.copilot/skills/`), and Kiro
+(`~/.kiro/skills/`). It silently skips any whose home directory is
+absent.
 
 For development or offline installs, point at a local checkout
 of this repo:
@@ -63,19 +70,26 @@ To remove Semantica-managed skills:
 semantica skills uninstall
 ```
 
-## What this repo doesn't have
+## Commands
 
-- Application code. Just SKILL.md files and docs.
-- Skill bodies that read the user's filesystem, construct shell
-  strings from user input, or run arbitrary commands. The only
-  shell call a skill makes is the single `semantica skills <name>`
-  command that backs it. The one carve-out is the `explain`
-  skill's git-only fallback, where the agent summarizes a diff the
-  CLI has already redacted and returned in JSON; everything else
-  is render-only.
-- Tier policy. The CLI calls Semantica's API for cross-user
-  features; the API decides what to return. Skills don't know
-  about pricing.
+These skills are backed by Semantica CLI commands:
+
+- `semantica skills install` installs the latest SKILL.md files
+  from this repo into detected agent skills directories.
+- `semantica skills uninstall` removes Semantica-managed
+  installed skills.
+- `semantica skills handoff` is the hidden backing command used
+  by `semantica-handoff`. Users normally invoke the skill or run
+  `semantica handoff --write`; add `--from <provider>` to source
+  a different recent provider session.
+- `semantica skills explain <ref>` is the hidden backing command
+  used by `semantica-explain`. It returns structured JSON for the
+  skill to render.
+
+For direct CLI usage, prefer `semantica handoff --write`,
+`semantica handoff --write --from <provider>`,
+`semantica handoff continue --agent <provider>`, and the normal
+explain flow in the Semantica CLI.
 
 ## Contributing
 

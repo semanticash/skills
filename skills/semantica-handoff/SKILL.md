@@ -23,16 +23,38 @@ presence signals real output.
 
 ## Process
 
-1. Run `semantica skills handoff`.
+1. If the user explicitly names one source provider, run
+   `semantica skills handoff --from <provider>`. Otherwise run
+   `semantica skills handoff`.
 2. Print the command's stdout verbatim. The CLI emits two lines:
    the path the bundle was saved to, and the next-step instruction
    for the user.
+
+Recognized source provider IDs are:
+
+- `claude-code`
+- `cursor`
+- `gemini-cli`
+- `copilot`
+- `kiro-cli`
+- `kiro-ide`
+
+Map common user names to those IDs:
+
+- Claude or Claude Code: `claude-code`
+- Cursor: `cursor`
+- Gemini or Gemini CLI: `gemini-cli`
+- Copilot or GitHub Copilot: `copilot`
+- Kiro CLI: `kiro-cli`
+- Kiro IDE: `kiro-ide`
 
 ## Rules
 
 - Do not read or summarize `.semantica/handoff.md`. The handoff is
   file-first by design; the bundle is meant to be read by the next
   agent session, not echoed back into this one.
+- Only pass `--from` with one of the provider IDs listed above.
+  Do not pass arbitrary user text as a flag value.
 - Do not add commentary, recap, or analysis after the CLI output.
 - Do not run any other shell commands.
 - If the CLI exits non-zero, print stderr verbatim and stop.
