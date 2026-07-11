@@ -16,7 +16,6 @@ natural-language entry point that agents match against user input.
 |---|---|---|
 | `semantica-handoff` | Start a fresh session preserving the current task context (same agent or different) | `semantica skills handoff` |
 | `semantica-explain` | Explain a commit using local capture, teammate provenance via the API when available, or a redacted diff excerpt fallback | `semantica skills explain` |
-| `semantica-intent-gap` | Run intent-gap analysis on the current PR: surface requested-but-missing work, unrequested code, or deferred trajectories | `semantica skills intent-gap` |
 
 Skill IDs (the frontmatter `name`, the directory name, and the
 trigger the agent matches on) carry the `semantica-` prefix so
@@ -86,10 +85,6 @@ These skills are backed by Semantica CLI commands:
 - `semantica skills explain <ref>` is the hidden backing command
   used by `semantica-explain`. It returns structured JSON for the
   skill to render.
-- `semantica skills intent-gap` is the hidden backing command used
-  by `semantica-intent-gap`. It mirrors `semantica intent-gap
-  analyze` and accepts `--base <ref>` to override the auto-detected
-  base branch.
 
 For direct CLI usage, prefer `semantica handoff --write`,
 `semantica handoff --write --from <provider>`,
